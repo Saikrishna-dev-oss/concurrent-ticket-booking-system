@@ -1,0 +1,103 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# Environment and secret configuration
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!.env.template
+*.env
+
+# Package and build artifacts
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg
+*.egg-info/
+.installed.cfg
+MANIFEST
+
+# Test, coverage, and type-checker output
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+htmlcov/
+.hypothesis/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Framework and task-runner caches
+.cache/
+.ipynb_checkpoints/
+.dmypy.json
+dmypy.json
+celerybeat-schedule
+celerybeat.pid
+
+# Logs and local runtime files
+*.log
+logs/
+pip-log.txt
+pip-delete-this-directory.txt
+instance/
+.webassets-cache
+
+# Database and data files (local development)
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# IDE and editor files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+.ropeproject
+
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
