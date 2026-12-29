@@ -98,3 +98,21 @@ def create_booking(
             "status_code": status_code,
             "body": response_body
         }
+
+def cancel_booking(booking_id: int):
+
+    with get_db_connection() as conn:
+
+        result = conn.execute(
+            """
+            SELECT cancel_booking(%s);
+            """,
+            (booking_id,)
+        ).fetchone()
+
+        if result is None:
+            raise RuntimeError(
+                "Cancellation function returned no response"
+            )
+
+        return result[0]

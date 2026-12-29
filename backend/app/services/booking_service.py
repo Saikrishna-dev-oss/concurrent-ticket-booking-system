@@ -3,6 +3,7 @@ import json
 
 from app.schemas.booking import BookingRequest
 from app.repositories.booking_repository import create_booking as create_booking_repository
+from app.repositories.booking_repository import cancel_booking as cancel_booking_repository
 
 
 def create_booking(booking: BookingRequest):
@@ -38,3 +39,35 @@ def create_booking(booking: BookingRequest):
 
     return result
 
+def cancel_booking(booking_id: int):
+
+    result = cancel_booking_repository(booking_id)
+
+    if result == "Cancellation successful":
+        return {
+            "status_code": 200,
+            "body": {
+                "success": True,
+                "message": "Cancellation successful"
+            }
+        }
+
+    elif result == "Booking not found":
+        return {
+            "status_code": 404,
+            "body": {
+                "success": False,
+                "message": "Booking not found"
+            }
+        }
+
+    elif result == "Booking is not active":
+        return {
+            "status_code": 409,
+            "body": {
+                "success": False,
+                "message": "Booking is not active"
+            }
+        }
+
+    raise RuntimeError("Unexpected cancellation result")

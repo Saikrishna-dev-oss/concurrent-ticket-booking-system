@@ -8,6 +8,7 @@ from app.routes.event_routes import router as event_router
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
+
 import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -89,5 +90,5 @@ def check_database():
 
     return {
         "message": "Database connected successfully!",
-        "database": result[0]
+        "database": result[0] if result else None
     }
