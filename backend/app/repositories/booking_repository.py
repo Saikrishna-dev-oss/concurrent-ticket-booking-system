@@ -116,3 +116,103 @@ def cancel_booking(booking_id: int):
             )
 
         return result[0]
+
+def get_user_bookings(user_id: int):
+    with get_db_connection() as conn:
+
+        user = conn.execute(
+            """
+            SELECT user_id
+            FROM users
+            WHERE user_id = %s;
+            """,
+            (user_id,)
+        ).fetchone()
+
+        if user is None:
+            return None
+
+        result = conn.execute(
+            """
+            SELECT
+                b.booking_id,
+                b.user_id,
+                u.name AS user_name,
+                e.event_id,
+                e.event_name,
+                e.event_date,
+                e.venue,
+                s.seat_id,
+                s.seat_number,
+                b.booking_time,
+                b.status
+            FROM bookings b
+            JOIN users u ON b.user_id = u.user_id
+            JOIN seats s ON b.seat_id = s.seat_id
+            JOIN events e ON s.event_id = e.event_id
+            WHERE b.user_id = %s
+            ORDER BY b.booking_time DESC;
+            """,
+            (user_id,)
+        ).fetchall()
+
+        bookings = []
+
+        for row in result:
+            bookings.append({
+                "booking_id": row[0],
+                "user_id": row[1],
+                "user_name": row[2],
+                "event_id": row[3],
+                "event_name": row[4],
+                "event_date": row[5].isoformat(),
+                "venue": row[6],
+                "seat_id": row[7],
+                "seat_number": row[8],
+                "booking_time": row[9].isoformat(),
+                "status": row[10]
+            })
+
+        return bookings
+
+def get_booking_by_id(booking_id: int):
+    with get_db_connection() as conn:
+        result = conn.execute(
+            """
+            SELECT
+                b.booking_id,
+                b.user_id,
+                u.name AS user_name,
+                e.event_id,
+                e.event_name,
+                e.event_date,
+                e.venue,
+                s.seat_id,
+                s.seat_number,
+                b.booking_time,
+                b.status
+            FROM bookings b
+            JOIN users u ON b.user_id = u.user_id
+            JOIN seats s ON b.seat_id = s.seat_id
+            JOIN events e ON s.event_id = e.event_id
+            WHERE b.booking_id = %s;
+            """,
+            (booking_id,)
+        ).fetchone()
+
+        if result is None:
+            return None
+
+        return {
+            "booking_id": result[0],
+            "user_id": result[1],
+            "user_name": result[2],
+            "event_id": result[3],
+            "event_name": result[4],
+            "event_date": result[5].isoformat(),
+            "venue": result[6],
+            "seat_id": result[7],
+            "seat_number": result[8],
+            "booking_time": result[9].isoformat(),
+            "status": result[10]
+        }
